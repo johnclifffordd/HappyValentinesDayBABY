@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HAPPY HEART's DAY LANGLANG</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffb3ba, #ffdfba);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* SCALE EVERYTHING 3x */
+        .wrapper {
+            transform: scale(3);
+            transform-origin: center;
+        }
+
+        .gift-card {
+            background: #ffe4e1;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            width: 400px;
+            position: relative;
+        }
+
+        .gift-card h1 {
+            color: #ff69b4;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+
+        .kiss-popup,
+        .flower-popup,
+        .card-popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 10;
+        }
+
+        .kiss-popup {
+            font-size: 50px;
+            color: #ff69b4;
+        }
+
+        .flower-popup img {
+            width: 100px;
+            height: auto;
+        }
+
+        .card-popup {
+            max-width: 300px;
+        }
+
+        .card-popup p {
+            color: #ff69b4;
+            font-size: 18px;
+        }
+
+        .close-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="gift-card">
+            <h1>Happy Valentine's Day! 💖</h1>
+
+            <div class="buttons">
+                <button id="kiss-btn">Mainit kong halik 😘</button>
+                <button id="flower-btn">Flower na malupit 🌸</button>
+                <button id="card-btn">Open the zipper 💌</button>
+            </div>
+
+            <div class="kiss-popup" id="kiss-popup">
+                <button class="close-btn" onclick="closePopup('kiss-popup')">×</button>
+                😘 Mwah!
+            </div>
+
+            <div class="flower-popup" id="flower-popup">
+                <button class="close-btn" onclick="closePopup('flower-popup')">×</button>
+                <img src="images/flower.jpg" alt="Flower">
+                <p>Pink yan kasi alam ko na fav mo ang pink</p>
+            </div>
+
+            <div class="card-popup" id="card-popup">
+                <button class="close-btn" onclick="closePopup('card-popup')">×</button>
+                <p><strong>Dear Aira,</strong></p>
+                <p>
+                    Salamat dahil dumating ka sa buhay ko.  
+                    Happy Valentine's Day! ❤️  
+                    <br><br>
+                    ps. dalawa na kayo sa buhay ko.  
+                    Clue Amber ang name nya hehe
+                </p>
+            </div>
+        </div>
+
+        <div class="hearts" id="hearts"></div>
+
+    </div>
+
+    <script>
+        function showPopup(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closePopup(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        document.getElementById('kiss-btn')
+            .addEventListener('click', () => showPopup('kiss-popup'));
+
+        document.getElementById('flower-btn')
+            .addEventListener('click', () => showPopup('flower-popup'));
+
+        document.getElementById('card-btn')
+            .addEventListener('click', () => showPopup('card-popup'));
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
